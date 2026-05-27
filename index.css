@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #1E40AF;
+  --color-brand-secondary: #2563EB;
+  --color-brand-accent: #F59E0B;
+  --color-surface: rgba(255, 255, 255, 0.6);
+  --color-surface-subtle: rgba(248, 250, 252, 0.5);
+  --color-border-strong: rgba(203, 213, 225, 0.8);
+  --color-border-default: rgba(226, 232, 240, 0.7);
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", serif;
+
+  --animate-fade-in: fadeIn 0.5s ease-out;
+  --animate-slide-in-up: slideInUp 0.5s ease-out;
+  --animate-ring: ring 2s ease-in-out infinite;
+  --animate-holographic: holographic 4s ease-in-out infinite;
+  --animate-border-glow: borderGlow 3s ease-in-out infinite;
+  --animate-marquee: marquee 20s linear infinite;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes slideInUp {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes ring {
+    0% { transform: rotate(0); }
+    15% { transform: rotate(20deg); }
+    30% { transform: rotate(-15deg); }
+    45% { transform: rotate(10deg); }
+    60% { transform: rotate(-5deg); }
+    75% { transform: rotate(0); }
+    100% { transform: rotate(0); }
+  }
+  @keyframes holographic {
+    0%, 100% {
+      opacity: 0.6;
+      transform: scale(1);
+      filter: hue-rotate(0deg);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.05);
+      filter: hue-rotate(60deg);
+    }
+  }
+  @keyframes borderGlow {
+    0%, 100% { box-shadow: 0 0 5px -2px currentColor, inset 0 0 5px -2px currentColor; }
+    50% { box-shadow: 0 0 10px 0px currentColor, inset 0 0 10px 0px currentColor; }
+  }
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-gradient-to-br from-slate-50 via-gray-50 to-blue-100 text-slate-800 font-sans;
+  }
+}
+
+@layer components {
+  .details-arrow {
+    @apply transition-transform duration-200 ease-in-out;
+  }
+  
+  details[open] > summary .details-arrow {
+    @apply rotate-90;
+  }
+
+  .printable-area {
+    @apply absolute left-0 top-0 w-full;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-area, .printable-area * {
+    visibility: visible;
+  }
+  .no-print {
+    display: none;
+  }
+}
